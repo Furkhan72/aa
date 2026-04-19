@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL SARA | The House of Rare Attars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Plus+Jakarta+Sans:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --dark-gold: #b8860b; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050505;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Cinzel', serif; }
+        .gold-text { color: var(--gold); }
+        .bg-gold-gradient { background: linear-gradient(135deg, var(--gold), var(--dark-gold)); }
+
+        /* Liquid Background Effect */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #121212 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        .gold-glow {
+            position: absolute;
+            width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%);
+            filter: blur(100px);
+            animation: drift 30s infinite alternate;
+        }
+
+        @keyframes drift {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(10%, 10%); }
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .product-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .img-container { overflow: hidden; position: relative; }
+        .img-zoom { transition: transform 1.5s ease; }
+        .product-card:hover .img-zoom { transform: scale(1.1); }
+
+        .fade-in { opacity: 0; transform: translateY(20px); transition: 0.8s all ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        input, textarea, select {
+            background: rgba(255,255,255,0.03) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--gold) !important; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg"><div class="gold-glow"></div></div>
+
+    <nav class="fixed w-full z-50 p-4 md:p-6 flex justify-between items-center px-6 md:px-20 backdrop-blur-2xl border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 border border-gold flex items-center justify-center rounded-sm">
+                <span class="serif text-gold font-bold">AS</span>
+            </div>
+            <div class="flex flex-col">
+                <h1 class="serif text-xl md:text-2xl font-bold gold-text tracking-[0.3em]">AL SARA</h1>
+                <span class="text-[8px] tracking-[0.5em] text-gray-500 uppercase">Artisan Perfumery</span>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-8">
+            <button onclick="toggleCart()" class="relative group">
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-black text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="group-hover:text-gold transition">
+                    <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <section class="h-[80vh] flex flex-col justify-center items-center text-center px-6">
+        <div class="fade-in">
+            <span class="text-gold tracking-[0.8em] text-[10px] uppercase mb-4 block">Established in Tradition</span>
+            <h2 class="serif text-5xl md:text-8xl mb-6">AL SARA <br><span class="italic font-light text-gray-500">Oudh & Essence</span></h2>
+            <p class="text-gray-400 max-w-lg mx-auto mb-10 text-sm font-light leading-relaxed">
+                Experience the soul of the Orient. Our attars are meticulously aged, 
+                alcohol-free, and designed to leave a lasting legacy.
+            </p>
+            <a href="#shop" class="bg-gold-gradient text-black px-12 py-4 text-[10px] font-bold uppercase tracking-widest hover:brightness-110 transition">Discover The Vault</a>
+        </div>
+    </section>
+
+    <section id="shop" class="py-20 px-6 md:px-20">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <div>
+                <h3 class="serif text-4xl mb-2">The <span class="gold-text">Attar</span> Collection</h3>
+                <p class="text-gray-500 text-xs uppercase tracking-widest">3ml Concentrated Oil Extractions</p>
+            </div>
+            <div class="h-[1px] bg-white/10 flex-grow mx-8 hidden md:block"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+            </div>
+    </section>
+
+    <section id="reviews" class="py-24 bg-white/[0.01] px-6 md:px-20 border-y border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div>
+                <h3 class="serif text-4xl mb-8">Voices of <span class="gold-text italic">Patrons</span></h3>
+                <div id="reviews-list" class="space-y-6 max-h-[400px] overflow-y-auto pr-4 no-scrollbar">
+                    <div class="product-card p-6 rounded-lg">
+                        <div class="flex text-gold text-[10px] mb-2">★★★★★</div>
+                        <p class="text-gray-400 text-sm italic mb-4">"The Sultan-al-Oudh is truly majestic. It lasts nearly 24 hours on my skin."</p>
+                        <p class="text-[10px] uppercase tracking-widest font-bold">— Ahmed R.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900/40 p-8 rounded-xl border border-white/10">
+                <h4 class="serif text-xl mb-6 gold-text">Leave Your Mark</h4>
+                <form id="reviewForm" onsubmit="addReview(event)" class="space-y-4">
+                    <input type="text" id="revName" placeholder="Full Name" required class="w-full p-4 rounded text-sm">
+                    <select id="revStars" class="w-full p-4 rounded text-sm">
+                        <option value="5">5 Stars (Exquisite)</option>
+                        <option value="4">4 Stars (Excellent)</option>
+                        <option value="3">3 Stars (Good)</option>
+                    </select>
+                    <textarea id="revMsg" placeholder="Describe the essence..." rows="4" required class="w-full p-4 rounded text-sm"></textarea>
+                    <button type="submit" class="bg-gold-gradient text-black w-full py-4 text-[10px] font-bold uppercase tracking-widest">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-gray-600 text-[10px] uppercase tracking-[0.3em]">
+        &copy; 2026 AL SARA LUXURY PERFUMES | BEYOND SCENT
+    </footer>
+
+    <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full md:w-[450px] bg-[#080808] z-[60] transform translate-x-full transition-transform duration-500 border-l border-white/5 flex flex-col">
+        <div class="p-8 border-b border-white/5 flex justify-between items-center">
+            <h2 class="serif text-xl tracking-widest">THE BAG</h2>
+            <button onclick="toggleCart()" class="text-3xl hover:text-gold">×</button>
+        </div>
+        <div id="cart-content" class="flex-grow p-8 space-y-6 overflow-y-auto">
+            <p id="cart-empty" class="text-gray-600 text-center italic mt-10">Your collection is empty.</p>
+        </div>
+        <div class="p-8 bg-black border-t border-white/10">
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-gray-500 text-[10px] uppercase tracking-widest">Total Investment</span>
+                <span class="serif text-2xl gold-text">₹<span id="total-price">0</span></span>
+            </div>
+            <button onclick="whatsappCheckout()" class="bg-gold-gradient text-black w-full py-5 font-bold text-[10px] uppercase tracking-widest">Checkout via WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        const PHONE = "911234567890";
+        let cart = [];
+
+        // Expanded Product Data with MRP and Sale Price
+        const products = [
+            { name: "Sultan-al-Oudh", mrp: 3500, price: 2499, notes: "AGARWOOD, LEATHER", img: "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?auto=format&fit=crop&q=80" },
+            { name: "Rose Taifi", mrp: 1800, price: 1299, notes: "TAIF ROSE, AMBER", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80" },
+            { name: "Musk Ghazali", mrp: 2200, price: 1899, notes: "BLACK MUSK, SPICE", img: "https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&q=80" },
+            { name: "White Shuyookh", mrp: 2100, price: 1599, notes: "WHITE OUDH, CITRUS", img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80" },
+            { name: "Amber Gold", mrp: 1950, price: 1450, notes: "SAFFRON, CARAMEL", img: "https://images.unsplash.com/photo-1615485244993-498193074443?auto=format&fit=crop&q=80" },
+            { name: "Blue Oud", mrp: 4500, price: 3200, notes: "MARINE OUDH, BLUE MUSK", img: "https://images.unsplash.com/photo-1557170334-a7c3a4f22038?auto=format&fit=crop&q=80" },
+            { name: "Royal Sandal", mrp: 2800, price: 2100, notes: "SANDALWOOD, MOSS", img: "https://images.unsplash.com/photo-1595433707802-68267d83760a?auto=format&fit=crop&q=80" },
+            { name: "Mystic Earth", mrp: 1850, price: 1350, notes: "PATCHOULI, TOBACCO", img: "https://images.unsplash.com/photo-1563170351-be82bc888bb4?auto=format&fit=crop&q=80" },
+            { name: "Dehn Al Oudh", mrp: 5500, price: 3999, notes: "AGED HINDI OUDH", img: "https://images.unsplash.com/photo-1616984748474-213c9e661726?auto=format&fit=crop&q=80" },
+            { name: "Arabian Jasmine", mrp: 1200, price: 850, notes: "MOGRA, WHITE MUSK", img: "https://images.unsplash.com/photo-1512203530485-25a8013797c9?auto=format&fit=crop&q=80" }
+        ];
+
+        function initProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => {
+                const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+                return `
+                <div class="product-card p-3 rounded-lg group fade-in relative">
+                    <div class="absolute top-5 left-5 z-10 bg-gold text-black text-[9px] font-bold px-2 py-1 rounded-sm shadow-xl">
+                        ${discount}% OFF
+                    </div>
+                    <div class="img-container aspect-[3/4] rounded bg-zinc-900">
+                        <img src="${p.img}" class="img-zoom w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all flex flex-col justify-center items-center p-4">
+                            <p class="text-[9px] gold-text tracking-widest mb-4">NOTES: ${p.notes}</p>
+                            <button onclick="addToCart('${p.name}', ${p.price})" class="bg-gold-gradient text-black w-full py-3 text-[10px] font-bold uppercase">Add to Bag</button>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="serif text-lg">${p.name}</h4>
+                        <div class="flex items-center gap-3">
+                            <span class="gold-text serif text-lg">₹${p.price}</span>
+                            <span class="text-gray-600 line-through text-xs tracking-tighter">₹${p.mrp}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            
+            // Re-trigger observer for injected elements
+            const obs = new IntersectionObserver(ents => {
+                ents.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('translate-x-full');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateUI();
+            if(document.getElementById('cart-drawer').classList.contains('translate-x-full')) toggleCart();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            updateUI();
+        }
+
+        function updateUI() {
+            const container = document.getElementById('cart-content');
+            const emptyMsg = document.getElementById('cart-empty');
+            container.innerHTML = "";
+            let total = 0;
+
+            if(cart.length > 0) emptyMsg.style.display = 'none';
+            else emptyMsg.style.display = 'block';
+
+            cart.forEach((item, i) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="flex justify-between items-center border-b border-white/5 pb-4">
+                        <div>
+                            <h5 class="serif text-sm">${item.name}</h5>
+                            <p class="gold-text text-xs">₹${item.price}</p>
+                        </div>
+                        <button onclick="removeItem(${i})" class="text-[9px] uppercase text-gray-500 hover:text-red-500 transition">Remove</button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('total-price').innerText = total;
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function addReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('revName').value;
+            const stars = document.getElementById('revStars').value;
+            const msg = document.getElementById('revMsg').value;
+            const starStr = "★".repeat(stars) + "☆".repeat(5 - stars);
+
+            const html = `
+                <div class="product-card p-6 rounded-lg fade-in visible">
+                    <div class="flex text-gold text-[10px] mb-2">${starStr}</div>
+                    <p class="text-gray-400 text-sm italic mb-4">"${msg}"</p>
+                    <p class="text-[10px] uppercase tracking-widest font-bold">— ${name}</p>
+                </div>
+            `;
+            document.getElementById('reviews-list').insertAdjacentHTML('afterbegin', html);
+            document.getElementById('reviewForm').reset();
+        }
+
+        function whatsappCheckout() {
+            if(cart.length === 0) return alert("Your bag is empty.");
+            let text = "✨ *AL SARA - LUXURY ORDER*%0A%0A";
+            cart.forEach(i => text += `• ${i.name} - ₹${i.price}%0A`);
+            text += `%0A💰 *TOTAL: ₹${document.getElementById('total-price').innerText}*%0A%0APlease process my selection.`;
+            window.open(`https://wa.me/${PHONE}?text=${text}`);
+        }
+
+        window.onload = initProducts;
+    </script>
+</body>
+</html>
